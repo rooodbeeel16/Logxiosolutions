@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | ObX Historian - Transforming Data into Information</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/obx-fav.svg">
+
+  <meta name="description" content="ObX Historian is an advanced real-time data historian for industrial automation, IoT, and SCADA systems. Collect, Store, Analyze your plant data.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/config.js"></script>
+  
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Swiper -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <script src="js/security.js"></script>
+
+  <style>
+    #blockedScreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background: #0b0b0b;
+      color: white;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999999;
+      text-align: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    #blockedScreen h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    #blockedScreen p {
+      font-size: 18px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="secureContent" class="bg-dark-900 text-white font-sans antialiased">
+
+  <!-- Loading Screen -->
+  <div id="loader" class="fixed inset-0 z-[100] flex items-center justify-center bg-dark-900">
+  <div class="flex flex-col items-center gap-4">
+    
+    <!-- GIF Logo Loader -->
+    <img src="assets/loding-obx.gif" alt="ObX Loading" class="w-24 h-24 object-contain">
+
+    <p class="text-gray-400 text-sm tracking-wider uppercase">Loading ObX</p>
+  </div>
+</div>
+
+<script src="js/loader.js"></script>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Logo -->
+          <a href="index.html" class="flex items-center">
+            <img
+              src="assets/logos/obx-logo.svg"
+              alt="ObX Logo"
+              class="h-12 sm:h-12 lg:h-24 w-auto"
+            />
+          </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#features" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">Features</a>
+          <a href="#how-it-works" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">How It Works</a>
+          <a href="#projects" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">Projects</a>
+          <a href="#faq" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">FAQ</a>
+          <a href="download.html" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">Download</a>
+          <a href="partners.html" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">Partners</a>
+          <!-- <a href="tutorials.html" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">Tutorials</a> -->
+          <!-- <a href="e-certificate.html" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium" id="ecert-nav-link" onclick="openEcertModal(event)">E-Certificate</a> -->
+
+        </div>
+
+        <!-- CTA + Hamburger -->
+        <div class="flex items-center gap-4">
+          <a href="download.html" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:from-orange-600 hover:to-amber-600 transition-all btn-shine shadow-lg shadow-orange-500/20">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Download Free
+          </a>
+          <button id="mobile-toggle" class="lg:hidden p-3 text-gray-300 hover:text-white">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Overlay -->
+  <div id="mobile-nav" class="mobile-nav fixed inset-0 z-[60] bg-dark-900/98 backdrop-blur-xl lg:hidden">
+    <div class="flex flex-col h-full p-4 sm:p-6">
+      <div class="flex items-center justify-between mb-6 sm:mb-8">
+        <a href="index.html" class="flex items-center">
+            <img
+              src="assets/logos/obx-logo.svg"
+              alt="ObX Logo"
+              class="h-12 sm:h-16 w-auto"
+            />
+          </a>
+        <button id="mobile-close" class="p-3 text-gray-300 hover:text-white -mr-1">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <div class="flex flex-col gap-4 sm:gap-6 text-lg">
+        <a href="#features" class="text-gray-300 hover:text-orange-500 transition-colors">Features</a>
+        <a href="#how-it-works" class="text-gray-300 hover:text-orange-500 transition-colors">How It Works</a>
+        <a href="#projects" class="text-gray-300 hover:text-orange-500 transition-colors">Projects</a>
+        <a href="#faq" class="text-gray-300 hover:text-orange-500 transition-colors">FAQ</a>
+        <a href="download.html" class="text-gray-300 hover:text-orange-500 transition-colors">Download</a>
+        <a href="partners.html" class="text-gray-300 hover:text-orange-500 transition-colors">Partners</a>
+        <!-- <a href="tutorials.html" class="text-gray-300 hover:text-orange-500 transition-colors">Tutorials</a> -->
+        <a href="e-certificate.html" class="text-gray-300 hover:text-orange-500 transition-colors" onclick="openEcertModal(event)">E-Certificate</a>
+      </div>
+      <div class="mt-auto">
+        <a href="download.html" class="flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 text-white px-6 py-3 rounded-lg font-semibold w-full">
+          <i data-lucide="download" class="w-5 h-5"></i>
+          Download Free
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero-section relative min-h-screen flex items-center pt-20 pb-16 sm:pb-0 overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0 grid-pattern"></div>
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-amber-500/5 rounded-full blur-[100px]"></div>
+    <div class="particles"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="text-center lg:text-left">
+          <div class="hero-badge inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm text-orange-400 mb-6">
+            <span class="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
+            Real-Time Industrial Data Historian
+          </div>
+
+          <h1 class="hero-title text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.1] mb-6">
+            Transforming<br>
+            <span class="gradient-text">Data</span> into<br>
+            <span class="gradient-text">Information</span>
+          </h1>
+
+          <p class="hero-subtitle text-gray-400 text-base sm:text-xl max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            A real-time historian software for data collection, storage, visualization and analysis of any industrial process or IoT data.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
+            <a href="download.html" class="hero-cta inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-base sm:text-lg font-bold hover:from-orange-600 hover:to-amber-600 transition-all btn-shine shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40">
+              <i data-lucide="download" class="w-5 h-5"></i>
+              Download Now
+            </a>
+            <a href="tutorials.html" class="hero-cta inline-flex items-center justify-center gap-2 glass text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-base sm:text-lg font-semibold hover:bg-white/10 transition-all">
+              <i data-lucide="play-circle" class="w-5 h-5"></i>
+              Free Tutorials
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="hero-stats flex gap-4 sm:gap-8 justify-center lg:justify-start">
+            <div class="text-center min-w-0">
+              <div class="text-2xl sm:text-3xl font-bold text-white counter" data-target="1000">0</div>
+              <div class="text-gray-500 text-xs sm:text-sm mt-1">Dashboards</div>
+            </div>
+            <div class="w-px bg-gray-800 flex-shrink-0"></div>
+            <div class="text-center min-w-0">
+              <div class="text-2xl sm:text-3xl font-bold text-white counter" data-target="100">0</div>
+              <div class="text-gray-500 text-xs sm:text-sm mt-1">Active Users</div>
+            </div>
+            <div class="w-px bg-gray-800 flex-shrink-0"></div>
+            <div class="text-center min-w-0">
+              <div class="text-2xl sm:text-3xl font-bold text-white counter" data-target="5000000">0</div>
+              <div class="text-gray-500 text-xs sm:text-sm mt-1">Data Points</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual -->
+        <div class="hero-visual relative hidden lg:block -mt-16">
+          <div class="relative">
+            <!-- Dashboard mockup -->
+            <div class="glass rounded-2xl p-6 shadow-2xl shadow-black/40">
+              <div class="flex items-center gap-2 mb-4">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="text-gray-500 text-xs ml-2">ObX Dashboard</span>
+              </div>
+              <!-- Mock chart -->
+              <div class="bg-dark-800 rounded-lg p-4 mb-4">
+                <div class="flex items-end gap-1 h-32">
+                  <div class="flex-1 bg-gradient-to-t from-orange-500/20 to-orange-500 rounded-t" style="height:60%"></div>
+                  <div class="flex-1 bg-gradient-to-t from-orange-500/20 to-orange-500 rounded-t" style="height:80%"></div>
+                  <div class="flex-1 bg-gradient-to-t from-orange-500/20 to-orange-500 rounded-t" style="height:45%"></div>
+                  <div class="flex-1 bg-gradient-to-t from-orange-500/20 to-orange-500 rounded-t" style="height:90%"></div>
+                  <div class="flex-1 bg-gradient-to-t from-orange-500/20 to-orange-500 rounded-t" style="height:70%"></div>
+                  <div class="flex-1 bg-gradient-to-t from-amber-500/20 to-amber-500 rounded-t" style="height:85%"></div>
+                  <div class="flex-1 bg-gradient-to-t from-amber-500/20 to-amber-500 rounded-t" style="height:55%"></div>
+                  <div class="flex-1 bg-gradient-to-t from-amber-500/20 to-amber-500 rounded-t" style="height:95%"></div>
+                  <div class="flex-1 bg-gradient-to-t from-amber-500/20 to-amber-500 rounded-t" style="height:65%"></div>
+                  <div class="flex-1 bg-gradient-to-t from-amber-500/20 to-amber-500 rounded-t" style="height:75%"></div>
+                </div>
+              </div>
+              <!-- Mock stats row -->
+              <div class="grid grid-cols-3 gap-3">
+                <div class="bg-dark-800 rounded-lg p-3 text-center">
+                  <div class="text-xs text-gray-500">Temperature</div>
+                  <div class="text-orange-500 font-bold text-lg">87.3°C</div>
+                </div>
+                <div class="bg-dark-800 rounded-lg p-3 text-center">
+                  <div class="text-xs text-gray-500">Pressure</div>
+                  <div class="text-amber-500 font-bold text-lg">4.2 bar</div>
+                </div>
+                <div class="bg-dark-800 rounded-lg p-3 text-center">
+                  <div class="text-xs text-gray-500">Flow Rate</div>
+                  <div class="text-green-500 font-bold text-lg">152 L/h</div>
+                </div>
+              </div>
+            </div>
+            <!-- Floating badge -->
+            <div class="absolute -top-4 -right-4 glass rounded-xl px-4 py-3 animate-float">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-green-500/20 rounded-full flex items-center justify-center">
+                  <i data-lucide="activity" class="w-4 h-4 text-green-500"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-gray-500">Status</div>
+                  <div class="text-sm font-semibold text-green-400">Live</div>
+                </div>
+              </div>
+            </div>
+            <!-- Floating badge 2 -->
+            <div class="absolute -bottom-4 -left-4 glass rounded-xl px-4 py-3 animate-float" style="animation-delay: -3s">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-orange-500/20 rounded-full flex items-center justify-center">
+                  <i data-lucide="database" class="w-4 h-4 text-orange-500"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-gray-500">Tags</div>
+                  <div class="text-sm font-semibold text-orange-400">10,250</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUSTED BY ===== -->
+  <section class="py-16 relative">
+    <div class="section-divider mb-16"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-gray-500 text-sm uppercase tracking-widest mb-10" data-aos="fade-up">Trusted by Industry Leaders</p>
+      <div class="marquee-container" data-aos="fade-up" data-aos-delay="100">
+        <div class="marquee-track">
+          <!-- Original set -->
+          <div class="logo-item marquee-item"><img src="assets/clients/cs.png" alt="Cotabato Sugar" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item"><img src="assets/clients/biopower.png" alt="BioPower Inc." class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item"><img src="assets/clients/meralco.png" alt="Meralco" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item"><img src="assets/clients/vw.png" alt="Victorias Water" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item"><img src="assets/clients/lopez.png" alt="Lopez Sugar" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item"><img src="assets/clients/greencross.png" alt="Green Cross" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item"><img src="assets/clients/hp.png" alt="Hawaiian Philippine Corp." class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item"><img src="assets/clients/seplat.png" alt="Seplat" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item"><img src="assets/clients/tmomi.png" alt="TMOMI Inc." class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item"><img src="assets/clients/magnolia.png" alt="Magnolia" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item"><img src="assets/clients/tann.png" alt="TANN" class="max-h-16 w-auto object-contain"></div>
+          <!-- Duplicate set for seamless loop -->
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/cs.png" alt="" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/biopower.png" alt="" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/meralco.png" alt="" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/vw.png" alt="" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/lopez.png" alt="" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/greencross.png" alt="" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/hp.png" alt="" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/seplat.png" alt="" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/tmomi.png" alt="" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/magnolia.png" alt="" class="max-h-16 w-auto object-contain"></div>
+          <div class="logo-item marquee-item" aria-hidden="true"><img src="assets/clients/tann.png" alt="" class="max-h-16 w-auto object-contain"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES / SMARTER OPERATIONS ===== -->
+  <section id="features" class="py-24 relative">
+    <div class="absolute top-0 right-0 w-72 h-72 bg-orange-500/5 rounded-full blur-[100px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Section header -->
+      <div class="text-center mb-16">
+        <p class="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-3" data-aos="fade-up">Smarter Operations</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" data-aos="fade-up" data-aos-delay="100">
+          Delivering <span class="gradient-text">Real-Time Insights</span>
+        </h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+          Optimize Industrial Automation with powerful data tools
+        </p>
+      </div>
+
+      <!-- Feature cards -->
+      <div class="grid gap-8 md:grid-cols-3">
+
+  <!-- Card 1 -->
+  <div
+    class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-orange-500/40 hover:shadow-orange-500/20 text-center"
+    data-aos="flip-left" data-aos-delay="100"
+  >
+    <!-- Glow -->
+    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-orange-500/20 blur-3xl rounded-full"></div>
+    </div>
+
+    <div class="relative z-10">
+      <!-- Center Icon -->
+      <div class="w-14 h-14 mx-auto rounded-xl bg-gradient-to-br from-orange-500/30 to-orange-500/5 flex items-center justify-center mb-6 border border-orange-500/20">
+        <i data-lucide="database" class="w-7 h-7 text-orange-400"></i>
+      </div>
+
+      <h3 class="text-xl font-semibold tracking-tight mb-3 text-white group-hover:text-orange-200 transition">
+        Centralized Industrial Data
+      </h3>
+
+      <p class="text-gray-400 leading-relaxed text-sm">
+        Unify data from PLCs, IoT, and SCADA into one reliable source for faster and smarter decision-making.
+      </p>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div
+    class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-amber-500/40 hover:shadow-amber-500/20 text-center"
+    data-aos="flip-left" data-aos-delay="200"
+  >
+    <!-- Glow -->
+    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-amber-500/20 blur-3xl rounded-full"></div>
+    </div>
+
+    <div class="relative z-10">
+      <!-- Center Icon -->
+      <div class="w-14 h-14 mx-auto rounded-xl bg-gradient-to-br from-amber-500/30 to-amber-500/5 flex items-center justify-center mb-6 border border-amber-500/20">
+        <i data-lucide="zap" class="w-7 h-7 text-amber-400"></i>
+      </div>
+
+      <h3 class="text-xl font-semibold tracking-tight mb-3 text-white group-hover:text-amber-200 transition">
+        High-Speed Performance
+      </h3>
+
+      <p class="text-gray-400 leading-relaxed text-sm">
+        Capture and store thousands of time-series points with precision — ensuring no critical event is ever missed.
+      </p>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div
+    class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-green-500/40 hover:shadow-green-500/20 text-center"
+    data-aos="flip-left" data-aos-delay="300"
+  >
+    <!-- Glow -->
+    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-green-500/20 blur-3xl rounded-full"></div>
+    </div>
+
+    <div class="relative z-10">
+      <!-- Center Icon -->
+      <div class="w-14 h-14 mx-auto rounded-xl bg-gradient-to-br from-green-500/30 to-green-500/5 flex items-center justify-center mb-6 border border-green-500/20">
+        <i data-lucide="shield-check" class="w-7 h-7 text-green-400"></i>
+      </div>
+
+      <h3 class="text-xl font-semibold tracking-tight mb-3 text-white group-hover:text-green-200 transition">
+        Secure &amp; Scalable
+      </h3>
+
+      <p class="text-gray-400 leading-relaxed text-sm">
+        Industrial-grade protection and seamless scalability to grow with your plant operations.
+      </p>
+    </div>
+  </div>
+
+</div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="how-it-works" class="py-24 relative">
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-amber-500/5 rounded-full blur-[100px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Section header -->
+      <div class="text-center mb-6">
+        <p class="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-3" data-aos="flip-left">How It Works</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" data-aos="flip-left" data-aos-delay="100">
+          Simple Yet <span class="gradient-text">Powerful</span>
+        </h2>
+        <p class="text-gray-400 text-lg max-w-3xl mx-auto" data-aos="flip-left" data-aos-delay="200">
+          ObX Historian makes industrial data management simple yet powerful. It collects real-time information from PLCs, IoT devices, and SCADA systems without interruption.
+        </p>
+      </div>
+
+      <!-- 3 Steps -->
+      <div class="grid gap-8 md:grid-cols-3 mt-16">
+
+  <!-- Step 1 -->
+  <div
+    class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-orange-500/40 hover:shadow-orange-500/20"
+    data-aos="flip-left" data-aos-delay="100"
+  >
+    <!-- Glow Effect -->
+    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500">
+      <div class="absolute -top-24 -left-24 w-72 h-72 bg-orange-500/20 blur-3xl rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 text-center">
+      <!-- Step -->
+      <div class="text-orange-400 text-xs font-bold uppercase tracking-[0.3em] mb-4">
+        Step 01
+      </div>
+
+      <!-- Icon -->
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-orange-500/30 to-orange-500/5 flex items-center justify-center mb-6 border border-orange-500/20">
+        <i data-lucide="radio-tower" class="w-8 h-8 text-orange-400"></i>
+      </div>
+
+      <h3 class="text-2xl font-semibold tracking-tight mb-3 text-white group-hover:text-orange-200 transition">
+        Collect
+      </h3>
+
+      <p class="text-gray-400 leading-relaxed text-sm mb-6">
+        Seamlessly capture real-time data from PLCs, IoT sensors, and SCADA systems.
+      </p>
+
+      <!-- Tags -->
+      <div class="flex flex-wrap gap-2 justify-center">
+        <span class="px-3 py-1 rounded-full text-xs text-gray-400 border border-white/10 bg-white/5">PLC</span>
+        <span class="px-3 py-1 rounded-full text-xs text-gray-400 border border-white/10 bg-white/5">SCADA</span>
+        <span class="px-3 py-1 rounded-full text-xs text-gray-400 border border-white/10 bg-white/5">Metering</span>
+        <span class="px-3 py-1 rounded-full text-xs text-gray-400 border border-white/10 bg-white/5">DCS</span>
+        <span class="px-3 py-1 rounded-full text-xs text-gray-400 border border-white/10 bg-white/5">Web API</span>
+        <span class="px-3 py-1 rounded-full text-xs text-gray-400 border border-white/10 bg-white/5">OPCUA</span>
+        <span class="px-3 py-1 rounded-full text-xs text-gray-400 border border-white/10 bg-white/5">MQTT</span>
+        <span class="px-3 py-1 rounded-full text-xs text-gray-400 border border-white/10 bg-white/5">Modbus</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Step 2 -->
+  <div
+    class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-amber-500/40 hover:shadow-amber-500/20"
+    data-aos="flip-left" data-aos-delay="200"
+  >
+    <!-- Glow Effect -->
+    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500">
+      <div class="absolute -top-24 -left-24 w-72 h-72 bg-amber-500/20 blur-3xl rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 text-center">
+      <!-- Step -->
+      <div class="text-amber-400 text-xs font-bold uppercase tracking-[0.3em] mb-4">
+        Step 02
+      </div>
+
+      <!-- Icon -->
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-500/30 to-amber-500/5 flex items-center justify-center mb-6 border border-amber-500/20">
+        <i data-lucide="hard-drive" class="w-8 h-8 text-amber-400"></i>
+      </div>
+
+      <h3 class="text-2xl font-semibold tracking-tight mb-3 text-white group-hover:text-amber-200 transition">
+        Store
+      </h3>
+
+      <p class="text-gray-400 leading-relaxed text-sm mb-6">
+        Securely organize and preserve high-volume time-series data for fast access.
+      </p>
+
+      <!-- List -->
+      <div class="space-y-3 text-left">
+        <div class="flex items-center gap-3">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+          <span class="text-sm text-gray-400">High performance data ingestion</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+          <span class="text-sm text-gray-400">Time-series optimized storage</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+          <span class="text-sm text-gray-400">Fast query retrieval</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+          <span class="text-sm text-gray-400">Interoperability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Step 3 -->
+  <div
+    class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-green-500/40 hover:shadow-green-500/20"
+    data-aos="flip-left" data-aos-delay="300"
+  >
+    <!-- Glow Effect -->
+    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500">
+      <div class="absolute -top-24 -left-24 w-72 h-72 bg-green-500/20 blur-3xl rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 text-center">
+      <!-- Step -->
+      <div class="text-green-400 text-xs font-bold uppercase tracking-[0.3em] mb-4">
+        Step 03
+      </div>
+
+      <!-- Icon -->
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-green-500/30 to-green-500/5 flex items-center justify-center mb-6 border border-green-500/20">
+        <i data-lucide="bar-chart-3" class="w-8 h-8 text-green-400"></i>
+      </div>
+
+      <h3 class="text-2xl font-semibold tracking-tight mb-3 text-white group-hover:text-green-200 transition">
+        Analyze
+      </h3>
+
+      <p class="text-gray-400 leading-relaxed text-sm mb-6">
+        Transform raw data into insights with advanced visualization and analysis.
+      </p>
+
+      <!-- List -->
+      <div class="space-y-3 text-left">
+        <div class="flex items-center gap-3">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-green-400 flex-shrink-0"></i>
+          <span class="text-sm text-gray-400">Web-based user-friendly UI</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-green-400 flex-shrink-0"></i>
+          <span class="text-sm text-gray-400">Customizable dashboards &amp; reports</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-green-400 flex-shrink-0"></i>
+          <span class="text-sm text-gray-400">Secure access anytime &amp; anywhere</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="py-24 relative">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[150px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-16">
+        <p class="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-3" data-aos="fade-up">Case Studies</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" data-aos="fade-up" data-aos-delay="100">
+          Featured <span class="gradient-text">Projects</span>
+        </h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+          See how organizations leverage ObX Historian to transform their operations
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Project 1 -->
+        <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
+          <div class="h-48 relative overflow-hidden">
+            <img src="assets/projects/1.png" alt="TMOMI Inc." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-dark-800/40 group-hover:bg-dark-800/20 transition-all"></div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-orange-500 font-semibold uppercase tracking-wider mb-2">TMOMI Inc.</div>
+            <h3 class="text-lg font-bold mb-3">Centralized Remote Data Monitoring</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0"></i>Real-time visibility of critical parameters</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0"></i>Energy Management System</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0"></i>Email alerts for enhanced safety</li>
+            </ul>
+            <button onclick="openProjectModal('modal-project-1')" class="mt-4 w-full flex items-center justify-center gap-2 text-sm text-orange-500 hover:text-orange-400 transition-colors pt-4 border-t border-gray-800/50 font-medium">
+              Read More <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
+          <div class="h-48 relative overflow-hidden">
+            <img src="assets/projects/2.jpg" alt="HMD Electrical" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-dark-800/40 group-hover:bg-dark-800/20 transition-all"></div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-amber-500 font-semibold uppercase tracking-wider mb-2">HMD Electrical</div>
+            <h3 class="text-lg font-bold mb-3">Energy Management System</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0"></i>Real-time energy monitoring</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0"></i>Historical consumption analysis</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0"></i>Cost optimization insights</li>
+            </ul>
+            <button onclick="openProjectModal('modal-project-2')" class="mt-4 w-full flex items-center justify-center gap-2 text-sm text-amber-500 hover:text-amber-400 transition-colors pt-4 border-t border-gray-800/50 font-medium">
+              Read More <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="300">
+          <div class="h-48 relative overflow-hidden">
+            <img src="assets/projects/3.png" alt="BioPower Inc." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-dark-800/40 group-hover:bg-dark-800/20 transition-all"></div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-green-500 font-semibold uppercase tracking-wider mb-2">BioPower Inc.</div>
+            <h3 class="text-lg font-bold mb-3">Plant Information Management System</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0"></i>Centralized data from Yokogawa, ABB, Siemens</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0"></i>Intuitive dashboards</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0"></i>Historical data reporting</li>
+            </ul>
+            <button onclick="openProjectModal('modal-project-3')" class="mt-4 w-full flex items-center justify-center gap-2 text-sm text-green-500 hover:text-green-400 transition-colors pt-4 border-t border-gray-800/50 font-medium">
+              Read More <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
+          <div class="h-48 relative overflow-hidden">
+            <img src="assets/projects/4.png" alt="Hawaiian Philippine Corp." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-dark-800/40 group-hover:bg-dark-800/20 transition-all"></div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-blue-500 font-semibold uppercase tracking-wider mb-2">Hawaiian Philippine Corp.</div>
+            <h3 class="text-lg font-bold mb-3">Plant Information Management</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>Real-time parameter visibility</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>Anytime, anywhere dashboards</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>Operational efficiency boost</li>
+            </ul>
+            <button onclick="openProjectModal('modal-project-4')" class="mt-4 w-full flex items-center justify-center gap-2 text-sm text-blue-500 hover:text-blue-400 transition-colors pt-4 border-t border-gray-800/50 font-medium">
+              Read More <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
+          <div class="h-48 relative overflow-hidden">
+            <img src="assets/projects/5.png" alt="Victorias Water" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-dark-800/40 group-hover:bg-dark-800/20 transition-all"></div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-cyan-500 font-semibold uppercase tracking-wider mb-2">Victorias Water</div>
+            <h3 class="text-lg font-bold mb-3">Water Leak Management</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-500 mt-0.5 flex-shrink-0"></i>Water parameter anomaly detection</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-500 mt-0.5 flex-shrink-0"></i>Email alert criteria</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-500 mt-0.5 flex-shrink-0"></i>Continuous data analysis</li>
+            </ul>
+            <button onclick="openProjectModal('modal-project-5')" class="mt-4 w-full flex items-center justify-center gap-2 text-sm text-cyan-500 hover:text-cyan-400 transition-colors pt-4 border-t border-gray-800/50 font-medium">
+              Read More <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="300">
+          <div class="h-48 relative overflow-hidden">
+            <img src="assets/projects/6.png" alt="BCDA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-dark-800/40 group-hover:bg-dark-800/20 transition-all"></div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-purple-500 font-semibold uppercase tracking-wider mb-2">BCDA</div>
+            <h3 class="text-lg font-bold mb-3">Work Environmental Monitoring</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i>Humidity, temperature, CO2 monitoring</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i>Dust particle tracking</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i>Threshold-based email alerts</li>
+            </ul>
+            <button onclick="openProjectModal('modal-project-6')" class="mt-4 w-full flex items-center justify-center gap-2 text-sm text-purple-500 hover:text-purple-400 transition-colors pt-4 border-t border-gray-800/50 font-medium">
+              Read More <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROTOCOLS / INTEGRATIONS ===== -->
+  <section class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div data-aos="fade-right">
+          <p class="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-3">Integrations</p>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-6">
+            Connect With <span class="gradient-text">Any System</span>
+          </h2>
+          <p class="text-gray-400 text-lg leading-relaxed mb-8">
+            ObX supports a wide range of industrial protocols and data sources, making it easy to integrate with your existing infrastructure.
+          </p>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass-card rounded-xl p-4 flex items-center gap-3">
+              <div class="w-10 h-10 bg-orange-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i data-lucide="cpu" class="w-5 h-5 text-orange-500"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-sm">OPC UA</div>
+                <div class="text-xs text-gray-500">Industrial Protocol</div>
+              </div>
+            </div>
+            <div class="glass-card rounded-xl p-4 flex items-center gap-3">
+              <div class="w-10 h-10 bg-amber-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i data-lucide="wifi" class="w-5 h-5 text-amber-500"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-sm">MQTT</div>
+                <div class="text-xs text-gray-500">IoT Protocol</div>
+              </div>
+            </div>
+            <div class="glass-card rounded-xl p-4 flex items-center gap-3">
+              <div class="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i data-lucide="cable" class="w-5 h-5 text-green-500"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Modbus</div>
+                <div class="text-xs text-gray-500">Serial Protocol</div>
+              </div>
+            </div>
+            <div class="glass-card rounded-xl p-4 flex items-center gap-3">
+              <div class="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i data-lucide="building" class="w-5 h-5 text-blue-500"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-sm">BACnet</div>
+                <div class="text-xs text-gray-500">Building Automation</div>
+              </div>
+            </div>
+            <div class="glass-card rounded-xl p-4 flex items-center gap-3">
+              <div class="w-10 h-10 bg-purple-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i data-lucide="network" class="w-5 h-5 text-purple-500"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-sm">EtherNet/IP</div>
+                <div class="text-xs text-gray-500">Industrial Ethernet</div>
+              </div>
+            </div>
+            <div class="glass-card rounded-xl p-4 flex items-center gap-3">
+              <div class="w-10 h-10 bg-cyan-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i data-lucide="globe" class="w-5 h-5 text-cyan-500"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-sm">REST API</div>
+                <div class="text-xs text-gray-500">Web Integration</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual -->
+        <div class="relative" data-aos="fade-left">
+  <div class="glass rounded-3xl p-10 border border-white/10 backdrop-blur-xl">
+    
+    <!-- Network container -->
+    <div class="relative h-80">
+
+      <!-- Center Node -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+                  w-28 h-28 rounded-2xl flex items-center justify-center
+                  bg-gradient-to-br from-orange-500 to-amber-500
+                  shadow-2xl shadow-orange-500/30 z-20
+                  animate-pulse-slow hover:scale-110 transition-transform duration-300">
+        <span class="text-white font-bold tracking-wider">ObX</span>
+      </div>
+
+      <!-- Floating Nodes -->
+      <div class="node top-node">PLC</div>
+      <div class="node top-right">SCADA</div>
+      <div class="node bottom-right">IoT</div>
+      <div class="node bottom-node">DCS</div>
+      <div class="node bottom-left">Meters</div>
+      <div class="node top-left">API</div>
+
+      <!-- Animated Connections -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none">
+        <g stroke="rgba(249,115,22,0.25)" stroke-width="1" stroke-dasharray="6 6">
+          <line class="line-anim" x1="50%" y1="18%" x2="50%" y2="42%"/>
+          <line class="line-anim" x1="78%" y1="32%" x2="58%" y2="46%"/>
+          <line class="line-anim" x1="78%" y1="68%" x2="58%" y2="56%"/>
+          <line class="line-anim" x1="50%" y1="82%" x2="50%" y2="58%"/>
+          <line class="line-anim" x1="22%" y1="68%" x2="42%" y2="56%"/>
+          <line class="line-anim" x1="22%" y1="32%" x2="42%" y2="46%"/>
+        </g>
+      </svg>
+
+    </div>
+  </div>
+</div>
+
+<!-- Node Style -->
+<style>
+.node {
+  position: absolute;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #d1d5db;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Positioning */
+.top-node { top: 5%; left: 50%; transform: translateX(-50%); }
+.bottom-node { bottom: 5%; left: 50%; transform: translateX(-50%); }
+.top-left { top: 22%; left: 5%; }
+.top-right { top: 22%; right: 5%; }
+.bottom-left { bottom: 22%; left: 5%; }
+.bottom-right { bottom: 22%; right: 5%; }
+
+/* Hover effects */
+.node:hover {
+  transform: scale(1.1);
+  background: rgba(249,115,22,0.15);
+  border-color: rgba(249,115,22,0.4);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(249,115,22,0.2);
+}
+
+/* Animated glow pulse */
+@keyframes pulseSlow {
+  0%, 100% { box-shadow: 0 0 30px rgba(249,115,22,0.25); }
+  50% { box-shadow: 0 0 50px rgba(249,115,22,0.45); }
+}
+.animate-pulse-slow {
+  animation: pulseSlow 3s infinite ease-in-out;
+}
+
+/* Line animation */
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.line-anim {
+  stroke-dashoffset: 0;
+  animation: dashMove 2s linear infinite;
+}
+</style>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="py-24 relative">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-16">
+        <p class="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-3" data-aos="fade-up">FAQ</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold" data-aos="fade-up" data-aos-delay="100">
+          Frequently Asked <span class="gradient-text">Questions</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4" data-aos="fade-up" data-aos-delay="200">
+        <!-- FAQ 1 -->
+        <div class="faq-item glass-card rounded-xl active">
+          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold pr-4">What is ObX Historian?</span>
+            <span class="faq-icon text-orange-500 text-2xl flex-shrink-0">+</span>
+          </button>
+          <div class="faq-answer open px-6 pb-6">
+            <p class="text-gray-400 leading-relaxed">
+              ObX Historian is an advanced real-time data historian optimized for high-frequency time-series data acquisition, compression, and retrieval across industrial and IoT environments. It offers modern visualization and analytics tools while providing a cost-effective, scalable alternative to conventional historians like OSI PI, Canary, and Exaquantum.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item glass-card rounded-xl">
+          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold pr-4">Which protocols and data sources does ObX support?</span>
+            <span class="faq-icon text-orange-500 text-2xl flex-shrink-0">+</span>
+          </button>
+          <div class="faq-answer px-6 pb-6">
+            <p class="text-gray-400 leading-relaxed">
+              ObX supports OPCUA, MQTT, Modbus, BACnet, and EtherNet/IP protocols. It can collect data from PLCs, SCADA systems, DCS, IoT sensors, metering devices, and Web APIs.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item glass-card rounded-xl">
+          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold pr-4">Can I generate reports or dashboards from ObX?</span>
+            <span class="faq-icon text-orange-500 text-2xl flex-shrink-0">+</span>
+          </button>
+          <div class="faq-answer px-6 pb-6">
+            <p class="text-gray-400 leading-relaxed">
+              Yes! ObX provides a web-based user-friendly UI with customizable dashboards and reports. You can create real-time trend displays, historical data charts, and generate automated reports accessible from anywhere.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item glass-card rounded-xl">
+          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold pr-4">Does ObX support alerts and notifications?</span>
+            <span class="faq-icon text-orange-500 text-2xl flex-shrink-0">+</span>
+          </button>
+          <div class="faq-answer px-6 pb-6">
+            <p class="text-gray-400 leading-relaxed">
+              Yes, ObX includes a robust alerting system. You can set threshold conditions and receive email notifications when critical parameters exceed defined limits, ensuring enhanced operational safety.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item glass-card rounded-xl">
+          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold pr-4">Is ObX scalable? Can it grow with my system?</span>
+            <span class="faq-icon text-orange-500 text-2xl flex-shrink-0">+</span>
+          </button>
+          <div class="faq-answer px-6 pb-6">
+            <p class="text-gray-400 leading-relaxed">
+              Absolutely. ObX is built with industrial-grade scalability in mind. It seamlessly handles growing data volumes as your plant operations expand, from small installations to enterprise-scale deployments.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="faq-item glass-card rounded-xl">
+          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold pr-4">Can I integrate ObX with other systems (ERP, MES, BI tools)?</span>
+            <span class="faq-icon text-orange-500 text-2xl flex-shrink-0">+</span>
+          </button>
+          <div class="faq-answer px-6 pb-6">
+            <p class="text-gray-400 leading-relaxed">
+              Yes. ObX offers interoperability features including REST APIs and standard protocols, making integration with ERP, MES, BI tools, and other enterprise systems straightforward.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 7 -->
+        <div class="faq-item glass-card rounded-xl">
+          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold pr-4">What happens during network or power outages?</span>
+            <span class="faq-icon text-orange-500 text-2xl flex-shrink-0">+</span>
+          </button>
+          <div class="faq-answer px-6 pb-6">
+            <p class="text-gray-400 leading-relaxed">
+              ObX is designed for reliability. It includes store-and-forward capabilities that buffer data locally during outages and automatically synchronize once connectivity is restored, ensuring no data loss.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 8 -->
+        <div class="faq-item glass-card rounded-xl">
+          <button class="faq-toggle w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold pr-4">How secure is my data with ObX?</span>
+            <span class="faq-icon text-orange-500 text-2xl flex-shrink-0">+</span>
+          </button>
+          <div class="faq-answer px-6 pb-6">
+            <p class="text-gray-400 leading-relaxed">
+              ObX provides industrial-grade data protection with secure access controls, encrypted communications, and role-based authentication. Your data is safeguarded at every level.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+<section class="relative py-24 overflow-hidden">
+
+  <!-- background -->
+  <div class="absolute inset-0 bg-dark-900"></div>
+
+  <!-- content -->
+  <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+
+    <!-- entrance wrapper -->
+    <div class="opacity-0 translate-y-10 scale-95 transition-all duration-700 ease-out
+                animate-[fadeInUp_0.8s_ease-out_forwards]">
+
+      <!-- card -->
+      <div class="rounded-3xl p-8 sm:p-12 md:p-16
+                  bg-white/5 backdrop-blur-md border border-white/10
+                  transition-all duration-500 hover:border-orange-500/30 hover:scale-[1.01]">
+
+        <!-- icon -->
+        <div class="w-16 h-16 mx-auto mb-6 rounded-2xl
+                    bg-gradient-to-br from-orange-500 to-amber-500
+                    flex items-center justify-center
+                    animate-[pop_0.6s_ease-out_forwards]">
+
+          <i data-lucide="rocket" class="w-8 h-8 text-white"></i>
+
+        </div>
+
+        <!-- title -->
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-5
+                   opacity-0 animate-[fadeText_0.8s_0.15s_ease-out_forwards]">
+
+          Ready to Get Started?
+
+        </h2>
+
+        <!-- text -->
+        <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-10
+                  opacity-0 animate-[fadeText_0.8s_0.25s_ease-out_forwards]">
+
+          Try ObX Historian for free and turn industrial data into real-time actionable insights.
+
+        </p>
+
+        <!-- buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center
+                    opacity-0 animate-[fadeText_0.8s_0.35s_ease-out_forwards]">
+
+          <a href="download.html"
+             class="inline-flex items-center justify-center gap-2
+                    px-7 py-3 rounded-xl font-semibold text-white
+                    bg-gradient-to-r from-orange-500 to-amber-500
+                    hover:scale-105 transition">
+
+            <i data-lucide="download" class="w-5 h-5"></i>
+            Download Free
+
+          </a>
+
+          <a href="partners.html"
+             class="inline-flex items-center justify-center gap-2
+                    px-7 py-3 rounded-xl font-semibold text-white
+                    bg-white/10 border border-white/10
+                    hover:bg-white/20 transition">
+
+            <i data-lucide="handshake" class="w-5 h-5"></i>
+            Become a Partner
+
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- animations -->
+  <style>
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeText {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+
+</section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-t border-gray-800/50 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <a href="index.html" class="flex items-center gap-2 mb-4">
+            <img
+              src="assets/logos/obx-logo.svg"
+              alt="ObX Historian Logo"
+              class="w-auto h-12 sm:h-16 lg:h-24"/>
+          </a>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">
+            A real-time historian software for data collection, storage, visualization and analysis of industrial process data.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-semibold mb-4 text-white">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="text-gray-500 hover:text-orange-500 transition-colors text-sm">Home</a></li>
+            <li><a href="download.html" class="text-gray-500 hover:text-orange-500 transition-colors text-sm">Download</a></li>
+            <li><a href="projects.html" class="text-gray-500 hover:text-orange-500 transition-colors text-sm">Projects</a></li>
+            <li><a href="partners.html" class="text-gray-500 hover:text-orange-500 transition-colors text-sm">Partners</a></li>
+            <li><a href="blog.html" class="text-gray-500 hover:text-orange-500 transition-colors text-sm">Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h4 class="font-semibold mb-4 text-white">Resources</h4>
+          <ul class="space-y-3">
+            <li><a href="tutorials.html" class="text-gray-500 hover:text-orange-500 transition-colors text-sm">Tutorials</a></li>
+            <li><a href="#faq" class="text-gray-500 hover:text-orange-500 transition-colors text-sm">FAQ</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-orange-500 transition-colors text-sm">Documentation</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-orange-500 transition-colors text-sm">Release Notes</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-semibold mb-4 text-white">Contact</h4>
+          <ul class="space-y-3">
+            <li>
+              <a href="mailto:henjoe@obxhistorian.com" class="text-gray-500 hover:text-orange-500 transition-colors text-sm flex items-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                henjoe@obxhistorian.com
+              </a><br>
+              <a href="" class="text-gray-500 hover:text-orange-500 transition-colors text-sm flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                Quezon City, Metro Manila, Philippines
+              </a><br>
+            </li>
+          </ul>
+          <div class="flex gap-3 mt-4">
+            <a href="https://www.facebook.com/ObXhistorian" class="w-10 h-10 glass rounded-lg flex items-center justify-center text-gray-500 hover:text-orange-500 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 glass rounded-lg flex items-center justify-center text-gray-500 hover:text-orange-500 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider mb-8"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-gray-600 text-sm">&copy; 2026 ObX Historian. All rights reserved.</p>
+        <p class="text-gray-700 text-xs">Quezon City, Metro Manila, Philippines</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== PROJECT MODALS ===== -->
+
+  <!-- Modal 1: TMOMI Inc. -->
+  <div id="modal-project-1" class="fixed inset-0 z-[200] flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeProjectModal('modal-project-1')"></div>
+    <div class="relative glass-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProjectModal('modal-project-1')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-dark-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="h-56 relative overflow-hidden rounded-t-2xl">
+        <img src="assets/projects/1.png" alt="TMOMI Inc." class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent"></div>
+        <div class="absolute bottom-4 left-6">
+          <div class="text-xs text-orange-500 font-semibold uppercase tracking-wider mb-1">TMOMI Inc.</div>
+          <h3 class="text-xl font-bold text-white">Centralized Remote Data Monitoring</h3>
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="text-gray-400 leading-relaxed mb-6">TMOMI Inc. needed unified visibility of critical parameters across multiple remote sites. ObX Historian was deployed to collect data from distributed IoT sensors and PLCs, centralizing everything into a single web-based dashboard accessible anytime, anywhere — eliminating the need for on-site visits to check equipment status.</p>
+        <h4 class="text-sm font-semibold uppercase tracking-widest text-orange-500 mb-4">Key Deliverables</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Real-time visibility of critical operational parameters across all remote sites</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Integrated Energy Management System for facility-wide power consumption tracking</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Configurable email alerts triggered automatically by safety threshold breaches</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Historical trend analysis with automated daily and monthly performance reports</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Multi-site data aggregation into a single centralized historian instance</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: HMD Electrical -->
+  <div id="modal-project-2" class="fixed inset-0 z-[200] flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeProjectModal('modal-project-2')"></div>
+    <div class="relative glass-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProjectModal('modal-project-2')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-dark-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="h-56 relative overflow-hidden rounded-t-2xl">
+        <img src="assets/projects/2.jpg" alt="HMD Electrical" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent"></div>
+        <div class="absolute bottom-4 left-6">
+          <div class="text-xs text-amber-500 font-semibold uppercase tracking-wider mb-1">HMD Electrical</div>
+          <h3 class="text-xl font-bold text-white">Energy Management System</h3>
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="text-gray-400 leading-relaxed mb-6">HMD Electrical partnered with ObX to build a comprehensive Energy Management System for monitoring and optimizing electrical consumption across their facilities. The solution provides granular visibility into energy usage patterns, enabling data-driven decisions that reduce operational costs and improve sustainability.</p>
+        <h4 class="text-sm font-semibold uppercase tracking-widest text-amber-500 mb-4">Key Deliverables</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Real-time energy monitoring per circuit, panel, and facility zone</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Historical consumption trend analysis with daily, weekly, and monthly breakdowns</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Cost optimization insights identifying peak demand and inefficient equipment</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Peak demand tracking and automated load management alerts</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Custom energy reports generated automatically for management review</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: BioPower Inc. -->
+  <div id="modal-project-3" class="fixed inset-0 z-[200] flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeProjectModal('modal-project-3')"></div>
+    <div class="relative glass-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProjectModal('modal-project-3')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-dark-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="h-56 relative overflow-hidden rounded-t-2xl">
+        <img src="assets/projects/3.png" alt="BioPower Inc." class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent"></div>
+        <div class="absolute bottom-4 left-6">
+          <div class="text-xs text-green-500 font-semibold uppercase tracking-wider mb-1">BioPower Inc.</div>
+          <h3 class="text-xl font-bold text-white">Plant Information Management System</h3>
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="text-gray-400 leading-relaxed mb-6">BioPower Inc. operates a complex power generation plant integrating equipment from multiple vendors including Yokogawa, ABB, and Siemens. ObX Historian unified all data streams from these disparate DCS platforms into one cohesive PIMS, giving operators and engineers a single source of truth for plant-wide performance data.</p>
+        <h4 class="text-sm font-semibold uppercase tracking-widest text-green-500 mb-4">Key Deliverables</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Centralized data collection from Yokogawa, ABB, and Siemens DCS systems</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Intuitive real-time dashboards tailored for plant operators and management</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Automated historical data reporting for shift, daily, and monthly summaries</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Cross-vendor data normalization for seamless comparison and analysis</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Integrated alarm and event management with historical event logging</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Hawaiian Philippine Corp. -->
+  <div id="modal-project-4" class="fixed inset-0 z-[200] flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeProjectModal('modal-project-4')"></div>
+    <div class="relative glass-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProjectModal('modal-project-4')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-dark-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="h-56 relative overflow-hidden rounded-t-2xl">
+        <img src="assets/projects/4.png" alt="Hawaiian Philippine Corp." class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent"></div>
+        <div class="absolute bottom-4 left-6">
+          <div class="text-xs text-blue-500 font-semibold uppercase tracking-wider mb-1">Hawaiian Philippine Corp.</div>
+          <h3 class="text-xl font-bold text-white">Plant Information Management</h3>
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="text-gray-400 leading-relaxed mb-6">Hawaiian Philippine Corp. deployed ObX Historian to achieve comprehensive plant-wide visibility across their sugar manufacturing operations. The solution enables engineers and managers to monitor critical process parameters in real time through a secure, web-based interface accessible from any device, significantly boosting operational efficiency and reducing response time to process deviations.</p>
+        <h4 class="text-sm font-semibold uppercase tracking-widest text-blue-500 mb-4">Key Deliverables</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Real-time visibility of critical process parameters across the entire plant floor</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Anytime, anywhere dashboard access via secure web browser on any device</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Operational efficiency KPIs and performance benchmarking tools</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Secure role-based access control for operators, engineers, and management</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Seamless integration with existing plant control and instrumentation systems</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Victorias Water -->
+  <div id="modal-project-5" class="fixed inset-0 z-[200] flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeProjectModal('modal-project-5')"></div>
+    <div class="relative glass-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProjectModal('modal-project-5')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-dark-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="h-56 relative overflow-hidden rounded-t-2xl">
+        <img src="assets/projects/5.png" alt="Victorias Water" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent"></div>
+        <div class="absolute bottom-4 left-6">
+          <div class="text-xs text-cyan-500 font-semibold uppercase tracking-wider mb-1">Victorias Water</div>
+          <h3 class="text-xl font-bold text-white">Water Leak Management</h3>
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="text-gray-400 leading-relaxed mb-6">Victorias Water leveraged ObX Historian to implement a smart water leak detection and management system, continuously monitoring flow rates and pressure levels across their distribution network. The system proactively identifies anomalies before they escalate into costly failures, reducing non-revenue water loss and enabling rapid response to distribution issues.</p>
+        <h4 class="text-sm font-semibold uppercase tracking-widest text-cyan-500 mb-4">Key Deliverables</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Real-time water parameter anomaly detection across the distribution network</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Configurable email alert criteria for immediate leak event notification</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Continuous data analysis enabling proactive maintenance scheduling</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Pressure and flow rate trend monitoring for network performance assessment</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Historical reports supporting regulatory compliance and water loss audits</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: BCDA -->
+  <div id="modal-project-6" class="fixed inset-0 z-[200] flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeProjectModal('modal-project-6')"></div>
+    <div class="relative glass-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProjectModal('modal-project-6')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-dark-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="h-56 relative overflow-hidden rounded-t-2xl">
+        <img src="assets/projects/6.png" alt="BCDA" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent"></div>
+        <div class="absolute bottom-4 left-6">
+          <div class="text-xs text-purple-500 font-semibold uppercase tracking-wider mb-1">BCDA</div>
+          <h3 class="text-xl font-bold text-white">Work Environmental Monitoring</h3>
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="text-gray-400 leading-relaxed mb-6">BCDA deployed ObX Historian to monitor indoor environmental quality across their office and operational facilities, ensuring a healthy, safe, and regulation-compliant work environment for all employees. The system continuously tracks air quality metrics and triggers alerts when conditions fall outside acceptable thresholds, enabling facilities management to take immediate corrective action.</p>
+        <h4 class="text-sm font-semibold uppercase tracking-widest text-purple-500 mb-4">Key Deliverables</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Continuous monitoring of humidity, temperature, and CO2 levels per zone</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Real-time dust particle concentration tracking for air quality compliance</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Threshold-based email alerts for immediate notification of unsafe conditions</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Historical environmental reports for DOLE and regulatory compliance documentation</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><span class="text-sm text-gray-400">Multi-zone sensor management with individual zone dashboards and trend views</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/chatbot.js"></script>
+
+  <!-- E-Certificate Password Modal -->
+  <div id="ecert-modal" class="fixed inset-0 z-[200] hidden items-center justify-center">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeEcertModal()"></div>
+    <div class="relative bg-dark-800 border border-gray-700 rounded-2xl shadow-2xl p-8 w-full max-w-sm mx-4">
+      <button onclick="closeEcertModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="flex flex-col items-center gap-4 mb-6">
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/30">
+          <i data-lucide="lock" class="w-7 h-7 text-white"></i>
+        </div>
+        <div class="text-center">
+          <h3 class="text-xl font-bold text-white">Access Required</h3>
+          <p class="text-gray-400 text-sm mt-1">Enter the password to view E-Certificates</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="relative">
+          <input id="ecert-password-input" type="password" placeholder="Enter password"
+            class="w-full bg-dark-900 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-4 py-3 pr-12 text-sm focus:outline-none focus:border-orange-500 transition-colors"
+            onkeydown="if(event.key==='Enter') verifyEcertPassword()" />
+          <button onclick="toggleEcertPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors" tabindex="-1">
+            <i id="ecert-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="ecert-error-msg" class="text-red-400 text-xs hidden">Incorrect password. Please try again.</p>
+        <button onclick="verifyEcertPassword()"
+          class="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-semibold py-3 rounded-lg text-sm transition-all shadow-lg shadow-orange-500/20">
+          Unlock
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/ecert.js"></script>
+
+  </div>
+
+  <div id="blockedScreen">
+    <h1>⚠ Access Blocked</h1>
+    <p>Please close Developer Tools to continue.</p>
+  </div>
+
+  <script src="js/anti-inspect.js"></script>
+</body>
+</html>
